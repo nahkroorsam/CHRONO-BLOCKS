@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONO BLOCKS — Tetris Reimagined</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== START SCREEN ===== -->
+  <div id="screen-start" class="screen active">
+    <div class="screen-content">
+      <div class="logo-container">
+        <div class="logo-glitch" data-text="CHRONO">CHRONO</div>
+        <div class="logo-sub">BLOCKS</div>
+        <div class="logo-tagline">Time is your weapon</div>
+      </div>
+
+      <div class="difficulty-selector">
+        <div class="diff-label">SELECT DIFFICULTY</div>
+        <div class="diff-buttons">
+          <button class="diff-btn" data-diff="easy">EASY</button>
+          <button class="diff-btn active" data-diff="normal">NORMAL</button>
+          <button class="diff-btn" data-diff="hard">HARD</button>
+        </div>
+      </div>
+
+      <button id="btn-start" class="cta-button">
+        <span class="btn-text">START GAME</span>
+        <span class="btn-glow"></span>
+      </button>
+
+      <div class="highscore-display">
+        <span class="hs-label">BEST</span>
+        <span id="hs-value">000000</span>
+      </div>
+
+      <div class="controls-hint">
+        <div class="hint-row"><kbd>←→</kbd> Move &nbsp;&nbsp; <kbd>↑</kbd> Rotate &nbsp;&nbsp; <kbd>↓</kbd> Soft Drop</div>
+        <div class="hint-row"><kbd>Space</kbd> Hard Drop &nbsp;&nbsp; <kbd>Z</kbd> TIME WARP &nbsp;&nbsp; <kbd>P</kbd> Pause</div>
+      </div>
+    </div>
+    <div class="bg-grid"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="screen-game" class="screen">
+    <div class="game-layout">
+
+      <!-- Left Panel -->
+      <div class="side-panel left-panel">
+        <div class="panel-section">
+          <div class="panel-label">SCORE</div>
+          <div id="score-display" class="panel-value score-value">0</div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-label">HIGH SCORE</div>
+          <div id="hiscore-display" class="panel-value">0</div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-label">LEVEL</div>
+          <div id="level-display" class="panel-value">1</div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-label">LINES</div>
+          <div id="lines-display" class="panel-value">0</div>
+        </div>
+        <div class="panel-section combo-section">
+          <div class="panel-label">COMBO</div>
+          <div id="combo-display" class="panel-value combo-value">×1</div>
+          <div id="combo-bar-wrap"><div id="combo-bar"></div></div>
+        </div>
+
+        <!-- Time Warp Meter -->
+        <div class="panel-section warp-section">
+          <div class="panel-label warp-label">⏪ TIME WARP <kbd>Z</kbd></div>
+          <div class="warp-charges" id="warp-charges">
+            <div class="warp-charge filled"></div>
+            <div class="warp-charge filled"></div>
+            <div class="warp-charge filled"></div>
+          </div>
+          <div class="warp-recharge-bar-wrap"><div id="warp-recharge-bar"></div></div>
+        </div>
+
+        <!-- Energy / Power Meter -->
+        <div class="panel-section energy-section">
+          <div class="panel-label energy-label">⚡ ENERGY</div>
+          <div class="energy-bar-wrap">
+            <div id="energy-bar"></div>
+            <div id="energy-label-inner">0%</div>
+          </div>
+          <button id="btn-powerup" class="powerup-btn disabled" title="Use Energy Power-Up [X]">
+            <span id="powerup-name">CHARGE</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Board -->
+      <div class="board-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="overlay-pause" class="board-overlay hidden">
+          <div class="overlay-text">PAUSED</div>
+          <button id="btn-resume" class="overlay-btn">RESUME</button>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="side-panel right-panel">
+        <div class="panel-section">
+          <div class="panel-label">NEXT</div>
+          <canvas id="next-canvas" width="120" height="240"></canvas>
+        </div>
+        <div class="panel-section">
+          <div class="panel-label">HOLD <kbd>C</kbd></div>
+          <canvas id="hold-canvas" width="120" height="120"></canvas>
+        </div>
+        <div class="panel-section stats-section">
+          <div class="panel-label">STATS</div>
+          <div id="stats-list" class="stats-list"></div>
+        </div>
+        <div class="panel-section">
+          <button id="btn-pause" class="icon-btn" title="Pause [P]">⏸</button>
+          <button id="btn-sound" class="icon-btn" title="Toggle Sound [M]">🔊</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Score popup layer -->
+    <div id="score-popups"></div>
+    <!-- Particle layer -->
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- ===== GAME OVER SCREEN ===== -->
+  <div id="screen-gameover" class="screen">
+    <div class="screen-content">
+      <div class="go-title glitch-text" data-text="GAME OVER">GAME OVER</div>
+      <div class="go-stats">
+        <div class="go-stat"><span class="go-stat-label">SCORE</span><span id="go-score" class="go-stat-value">0</span></div>
+        <div class="go-stat"><span class="go-stat-label">LEVEL</span><span id="go-level" class="go-stat-value">0</span></div>
+        <div class="go-stat"><span class="go-stat-label">LINES</span><span id="go-lines" class="go-stat-value">0</span></div>
+        <div class="go-stat"><span class="go-stat-label">BEST COMBO</span><span id="go-combo" class="go-stat-value">0</span></div>
+        <div class="go-stat new-record hidden" id="go-newrecord"><span class="go-stat-label">🏆 NEW RECORD!</span></div>
+      </div>
+      <button id="btn-restart" class="cta-button">PLAY AGAIN</button>
+      <button id="btn-menu" class="secondary-button">MAIN MENU</button>
+    </div>
+    <div class="bg-grid"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
