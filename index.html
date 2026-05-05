@@ -10,9 +10,69 @@
 </head>
 <body>
 
+  <!-- ===== AUTH MODAL ===== -->
+  <!-- No backdrop-click dismissal. No "PLAY AS GUEST" button. Login is required. -->
+  <div id="auth-modal" class="auth-overlay hidden">
+    <div class="auth-box">
+      <div class="auth-title">CHRONO BLOCKS</div>
+      <div class="auth-subtitle">Sign in to play</div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">LOGIN</button>
+        <button class="auth-tab" data-tab="signup">SIGN UP</button>
+      </div>
+
+      <div id="auth-login" class="auth-form active">
+        <input class="auth-input" id="login-email" type="email" placeholder="EMAIL" autocomplete="email" />
+        <input class="auth-input" id="login-password" type="password" placeholder="PASSWORD" autocomplete="current-password" />
+        <div id="login-error" class="auth-error hidden"></div>
+        <button class="cta-button auth-submit" id="btn-login">
+          <span class="btn-text">LOGIN</span><span class="btn-glow"></span>
+        </button>
+      </div>
+
+      <div id="auth-signup" class="auth-form">
+        <input class="auth-input" id="signup-username" type="text" placeholder="USERNAME" autocomplete="username" />
+        <input class="auth-input" id="signup-email" type="email" placeholder="EMAIL" autocomplete="email" />
+        <input class="auth-input" id="signup-password" type="password" placeholder="PASSWORD (min 6)" autocomplete="new-password" />
+        <div id="signup-error" class="auth-error hidden"></div>
+        <div id="signup-success" class="auth-success hidden">CHECK YOUR EMAIL TO CONFIRM ✓</div>
+        <button class="cta-button auth-submit" id="btn-signup">
+          <span class="btn-text">CREATE ACCOUNT</span><span class="btn-glow"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LEADERBOARD MODAL ===== -->
+  <div id="lb-modal" class="auth-overlay hidden">
+    <div class="auth-box lb-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-lbtab="alltime">ALL-TIME</button>
+        <button class="auth-tab" data-lbtab="easy">EASY</button>
+        <button class="auth-tab" data-lbtab="normal">NORMAL</button>
+        <button class="auth-tab" data-lbtab="hard">HARD</button>
+      </div>
+      <div id="lb-table-wrap">
+        <div class="lb-loading">LOADING...</div>
+      </div>
+      <button class="secondary-button" id="btn-lb-close" style="margin-top:16px;width:100%">CLOSE</button>
+    </div>
+  </div>
+
   <!-- ===== START SCREEN ===== -->
   <div id="screen-start" class="screen active">
     <div class="screen-content">
+
+      <!-- User bar: shows username + leaderboard + logout when logged in -->
+      <div class="user-bar">
+        <div id="user-status" class="user-status logged-in"></div>
+        <div class="user-bar-actions">
+          <button class="user-btn" id="btn-show-lb">🏆 BOARD</button>
+          <button class="user-btn" id="btn-logout">LOGOUT</button>
+        </div>
+      </div>
+
       <div class="logo-container">
         <div class="logo-glitch" data-text="CHRONO">CHRONO</div>
         <div class="logo-sub">BLOCKS</div>
@@ -74,8 +134,6 @@
           <div id="combo-display" class="panel-value combo-value">×1</div>
           <div id="combo-bar-wrap"><div id="combo-bar"></div></div>
         </div>
-
-        <!-- Time Warp Meter -->
         <div class="panel-section warp-section">
           <div class="panel-label warp-label">⏪ TIME WARP <kbd>Z</kbd></div>
           <div class="warp-charges" id="warp-charges">
@@ -85,8 +143,6 @@
           </div>
           <div class="warp-recharge-bar-wrap"><div id="warp-recharge-bar"></div></div>
         </div>
-
-        <!-- Energy / Power Meter -->
         <div class="panel-section energy-section">
           <div class="panel-label energy-label">⚡ ENERGY</div>
           <div class="energy-bar-wrap">
@@ -129,11 +185,8 @@
       </div>
     </div>
 
-    <!-- Score popup layer -->
     <div id="score-popups"></div>
-    <!-- Particle layer -->
     <canvas id="particle-canvas"></canvas>
-
     <div class="scanlines"></div>
   </div>
 
@@ -148,13 +201,18 @@
         <div class="go-stat"><span class="go-stat-label">BEST COMBO</span><span id="go-combo" class="go-stat-value">0</span></div>
         <div class="go-stat new-record hidden" id="go-newrecord"><span class="go-stat-label">🏆 NEW RECORD!</span></div>
       </div>
+      <div id="go-save-status" class="go-save-status"></div>
       <button id="btn-restart" class="cta-button">PLAY AGAIN</button>
       <button id="btn-menu" class="secondary-button">MAIN MENU</button>
+      <button id="btn-go-lb" class="secondary-button">VIEW LEADERBOARD</button>
     </div>
     <div class="bg-grid"></div>
     <div class="scanlines"></div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
   <script src="script.js"></script>
+  <script src="auth-ui.js"></script>
 </body>
 </html>

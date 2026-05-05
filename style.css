@@ -669,3 +669,253 @@ kbd {
   0%  { opacity: 0.7; }
   100% { opacity: 0; }
 }
+
+/* ========== AUTH MODAL ========== */
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(5,8,16,0.88);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+.auth-overlay.hidden { display: none; }
+
+.auth-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 40px rgba(0,229,255,0.12);
+  padding: 32px;
+  width: min(420px, 92vw);
+  display: flex; flex-direction: column; gap: 16px;
+  position: relative;
+}
+
+.auth-tabs {
+  display: flex; gap: 2px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.auth-tab {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.auth-tab.active {
+  color: var(--accent-cyan);
+  border-bottom-color: var(--accent-cyan);
+}
+.auth-tab:hover:not(.active) { color: var(--text-bright); }
+
+.auth-form { display: none; flex-direction: column; gap: 10px; }
+.auth-form.active { display: flex; }
+
+.auth-input {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  padding: 10px 14px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: var(--text-bright);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.auth-input:focus { border-color: var(--accent-cyan); }
+.auth-input::placeholder { color: var(--text-dim); }
+
+.auth-submit { width: 100%; margin-top: 4px; }
+
+.auth-error {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-red);
+  letter-spacing: 0.05em;
+}
+.auth-error.hidden { display: none; }
+
+.auth-success {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--accent-green);
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+.auth-success.hidden { display: none; }
+
+.auth-skip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.auth-skip:hover { color: var(--text-muted); }
+
+/* ========== USER BAR ========== */
+.user-bar {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.user-status {
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.user-status.logged-in {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+.user-bar-actions { display: flex; gap: 6px; }
+.user-btn {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.user-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.user-btn.hidden { display: none; }
+
+/* ========== LEADERBOARD ========== */
+.lb-box { width: min(540px, 96vw); }
+
+.lb-loading {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 32px 0;
+}
+
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-normal);
+  margin-top: 8px;
+}
+.lb-table th {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.lb-table td { padding: 6px 8px; border-bottom: 1px solid rgba(26,37,64,0.5); }
+.lb-table tr:last-child td { border-bottom: none; }
+.lb-table tr.lb-me td { background: rgba(0,229,255,0.04); color: var(--accent-cyan); }
+.lb-rank { color: var(--text-dim); width: 28px; }
+.lb-score { color: var(--text-white); font-weight: bold; }
+.lb-diff { font-family: var(--font-display); font-size: 9px; letter-spacing: 0.1em; }
+.lb-diff-easy   { color: var(--accent-green); }
+.lb-diff-normal { color: var(--accent-cyan); }
+.lb-diff-hard   { color: var(--accent-red); }
+
+#lb-table-wrap { max-height: 360px; overflow-y: auto; }
+
+/* ========== GAME OVER SAVE STATUS ========== */
+.go-save-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  min-height: 18px;
+  text-align: center;
+}
+
+/* ========== AUTH CONTEXT MESSAGE (shown above form on forced modal) ========== */
+.auth-context-msg {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent-yellow, #ffe600);
+  text-align: center;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-yellow, #ffe600);
+  background: rgba(255,230,0,0.05);
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+.auth-context-msg.hidden { display: none; }
+
+/* ========== GUEST TIMER BADGE ========== */
+.guest-timer-badge {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 900;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 5px 12px;
+  background: rgba(5,8,16,0.85);
+  border: 1px solid var(--border, #1a2540);
+  color: var(--text-muted, #888);
+  pointer-events: none;
+  transition: color 0.3s, border-color 0.3s;
+}
+.guest-timer-badge.urgent {
+  color: var(--accent-red, #ff4444);
+  border-color: var(--accent-red, #ff4444);
+  animation: badge-pulse 0.6s ease-in-out infinite alternate;
+}
+.guest-timer-badge.hidden { display: none; }
+
+@keyframes badge-pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.5; }
+}
+
+/* ========== AUTH MODAL TITLE (shown inside modal, no external logo) ========== */
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: var(--accent-cyan);
+  text-align: center;
+  text-shadow: 0 0 20px var(--accent-cyan);
+  margin-bottom: 2px;
+}
+.auth-subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* ========== GATED START BUTTON (disabled until logged in) ========== */
+#btn-start.btn-gated {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.5);
+}
+
+/* ========== USER BAR — hide GUEST label, show nothing when logged out ========== */
+#user-status:empty { display: none; }
